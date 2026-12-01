@@ -214,7 +214,7 @@
      },
      "width": 7.0,
      "last_mark": {
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "cost_to_close": null
      }
     }
@@ -356,7 +356,7 @@
       "entry_date": "2026-11-30",
       "pair_id": "C6-GLD-2026-11-30",
       "prov_iv": null,
-      "status": "pending"
+      "status": "open"
      },
      {
       "id": "C6M-TLT-2026-11-30",
@@ -364,7 +364,7 @@
       "entry_date": "2026-11-30",
       "pair_id": "C6-TLT-2026-11-30",
       "prov_iv": null,
-      "status": "pending"
+      "status": "open"
      }
     ],
     "closed_n": 8,
@@ -565,9 +565,13 @@
      "model_id": "C6M-GLD-2026-11-30",
      "real_credit_base": null,
      "model_credit_base_prov": null,
-     "model_credit_base": null,
+     "model_credit_base": 147.5740447176471,
      "real_exit_mark": null,
-     "model_exit_mark": null
+     "model_exit_mark": null,
+     "model_credit_mid": 161.8057422644739,
+     "model_Ks": 315.0,
+     "model_Kl": 308.0,
+     "model_expiry": "2026-12-30"
     },
     {
      "pair_id": "C6-TLT-2026-11-30",
@@ -577,9 +581,13 @@
      "model_id": "C6M-TLT-2026-11-30",
      "real_credit_base": null,
      "model_credit_base_prov": null,
-     "model_credit_base": null,
+     "model_credit_base": 34.32411771197324,
      "real_exit_mark": null,
-     "model_exit_mark": null
+     "model_exit_mark": null,
+     "model_credit_mid": 37.32411771197324,
+     "model_Ks": 80.0,
+     "model_Kl": 78.0,
+     "model_expiry": "2026-12-30"
     }
    ]
   },
@@ -620,7 +628,20 @@
      "confirmed_on": "2026-11-03"
     }
    ],
-   "candidate": null,
+   "candidate": {
+    "entry_date": "2026-12-01",
+    "month": "2026-12",
+    "created": "2026-12-01T16:29:13-05:00",
+    "wait_runs": 0,
+    "skip": "feed_down",
+    "position": null,
+    "prov": {
+     "vix": null,
+     "vix3m": null,
+     "q25": 15.8325,
+     "passes": null
+    }
+   },
    "spy_peak": 779.09,
    "spy_peak_date": "2026-10-13",
    "episode": null,
@@ -629,11 +650,11 @@
  },
  "last_run": {
   "trigger": "cf-scheduler",
-  "at_et": "2026-11-30T16:29:26-05:00",
-  "session": "2026-11-30",
+  "at_et": "2026-12-01T16:29:13-05:00",
+  "session": "2026-12-01",
   "phase": "close",
   "guard": "on_time",
-  "late_min": 0.5,
+  "late_min": 0.4,
   "data_ok": false,
   "strategies": [
    "C3",
@@ -643,9 +664,6 @@
  },
  "outbox": [],
  "sent": {
-  "exit:C9-2026-10-15:expiry": "2026-10-16T16:20:11-04:00",
-  "entry:C9-2026-10-16": "2026-10-16T16:20:11-04:00",
-  "weekly:2026-W42": "2026-10-16T16:20:11-04:00",
   "exit:C9-2026-10-16:expiry": "2026-10-19T16:21:15-04:00",
   "entry:C9-2026-10-19": "2026-10-19T16:21:15-04:00",
   "entry:C6-GLD-2026-10-19": "2026-10-19T16:21:15-04:00",
@@ -693,7 +711,8 @@
   "exit:C6M-TLT-2026-11-09:profit": "2026-11-27T16:29:16-05:00",
   "notice:data:2026-11-27": "2026-11-27T16:29:16-05:00",
   "weekly:2026-W48": "2026-11-27T16:29:16-05:00",
-  "notice:data:2026-11-30": "2026-11-30T16:29:26-05:00"
+  "notice:data:2026-11-30": "2026-11-30T16:29:26-05:00",
+  "notice:data:2026-12-01": "2026-12-01T16:29:13-05:00"
  },
  "skips": {
   "2026-W42": {
@@ -739,7 +758,8 @@
   },
   "2026-W49": {
    "C9": {
-    "no_gate_data": 1
+    "no_gate_data": 1,
+    "gate_closed": 1
    },
    "C6": {
     "GLD:feed_down": 1,
@@ -751,7 +771,7 @@
   "C9": {
    "run_late": 1,
    "missed_run": 6,
-   "gate_closed": 14,
+   "gate_closed": 15,
    "no_gate_data": 2,
    "early_close": 1
   },
@@ -793,7 +813,8 @@
   "2026-11-27|C9|early_close": true,
   "2026-11-30|C9|no_gate_data": true,
   "2026-11-30|C6|GLD:feed_down": true,
-  "2026-11-30|C6|TLT:feed_down": true
+  "2026-11-30|C6|TLT:feed_down": true,
+  "2026-12-01|C9|gate_closed": true
  },
  "runs": {
   "2026-W42": 4,
@@ -803,12 +824,12 @@
   "2026-W46": 1,
   "2026-W47": 5,
   "2026-W48": 4,
-  "2026-W49": 1
+  "2026-W49": 2
  },
  "last_session": {
-  "C9": "2026-11-30",
-  "C6": "2026-11-30",
-  "C3": "2026-11-30"
+  "C9": "2026-12-01",
+  "C6": "2026-12-01",
+  "C3": "2026-12-01"
  },
  "notes": {
   "prov_vs_pub": [
