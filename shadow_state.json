@@ -214,7 +214,7 @@
      },
      "width": 7.0,
      "last_mark": {
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "cost_to_close": null
      }
     }
@@ -626,22 +626,23 @@
      "prov_passes": false,
      "flipped": false,
      "confirmed_on": "2026-11-03"
+    },
+    {
+     "date": "2026-12-01",
+     "month": "2026-12",
+     "vix": 19.26,
+     "vix3m": 20.78,
+     "ratio": 0.9268527430221367,
+     "q25": 15.8325,
+     "passes": false,
+     "prov_vix": null,
+     "prov_vix3m": null,
+     "prov_passes": null,
+     "flipped": false,
+     "confirmed_on": "2026-12-02"
     }
    ],
-   "candidate": {
-    "entry_date": "2026-12-01",
-    "month": "2026-12",
-    "created": "2026-12-01T16:29:13-05:00",
-    "wait_runs": 0,
-    "skip": "feed_down",
-    "position": null,
-    "prov": {
-     "vix": null,
-     "vix3m": null,
-     "q25": 15.8325,
-     "passes": null
-    }
-   },
+   "candidate": null,
    "spy_peak": 779.09,
    "spy_peak_date": "2026-10-13",
    "episode": null,
@@ -650,11 +651,11 @@
  },
  "last_run": {
   "trigger": "cf-scheduler",
-  "at_et": "2026-12-01T16:29:13-05:00",
-  "session": "2026-12-01",
+  "at_et": "2026-12-02T16:29:20-05:00",
+  "session": "2026-12-02",
   "phase": "close",
   "guard": "on_time",
-  "late_min": 0.4,
+  "late_min": 0.5,
   "data_ok": false,
   "strategies": [
    "C3",
@@ -712,7 +713,9 @@
   "notice:data:2026-11-27": "2026-11-27T16:29:16-05:00",
   "weekly:2026-W48": "2026-11-27T16:29:16-05:00",
   "notice:data:2026-11-30": "2026-11-30T16:29:26-05:00",
-  "notice:data:2026-12-01": "2026-12-01T16:29:13-05:00"
+  "notice:data:2026-12-01": "2026-12-01T16:29:13-05:00",
+  "c3gate:2026-12": "2026-12-02T16:29:20-05:00",
+  "notice:data:2026-12-02": "2026-12-02T16:29:20-05:00"
  },
  "skips": {
   "2026-W42": {
@@ -759,7 +762,7 @@
   "2026-W49": {
    "C9": {
     "no_gate_data": 1,
-    "gate_closed": 1
+    "gate_closed": 2
    },
    "C6": {
     "GLD:feed_down": 1,
@@ -771,7 +774,7 @@
   "C9": {
    "run_late": 1,
    "missed_run": 6,
-   "gate_closed": 15,
+   "gate_closed": 16,
    "no_gate_data": 2,
    "early_close": 1
   },
@@ -814,7 +817,8 @@
   "2026-11-30|C9|no_gate_data": true,
   "2026-11-30|C6|GLD:feed_down": true,
   "2026-11-30|C6|TLT:feed_down": true,
-  "2026-12-01|C9|gate_closed": true
+  "2026-12-01|C9|gate_closed": true,
+  "2026-12-02|C9|gate_closed": true
  },
  "runs": {
   "2026-W42": 4,
@@ -824,12 +828,12 @@
   "2026-W46": 1,
   "2026-W47": 5,
   "2026-W48": 4,
-  "2026-W49": 2
+  "2026-W49": 3
  },
  "last_session": {
-  "C9": "2026-12-01",
-  "C6": "2026-12-01",
-  "C3": "2026-12-01"
+  "C9": "2026-12-02",
+  "C6": "2026-12-02",
+  "C3": "2026-12-02"
  },
  "notes": {
   "prov_vs_pub": [
