@@ -1,22 +1,4 @@
 {
- "shadow-daily:2026-11-04": {
-  "done_at": "2026-11-04T16:22:54-05:00",
-  "late_min": 0.2,
-  "status": "on_time",
-  "trigger": "cf-scheduler"
- },
- "shadow-daily:2026-11-05": {
-  "done_at": "2026-11-05T16:22:55-05:00",
-  "late_min": 0.2,
-  "status": "on_time",
-  "trigger": "cf-scheduler"
- },
- "shadow-daily:2026-11-06": {
-  "done_at": "2026-11-06T16:22:55-05:00",
-  "late_min": 0.2,
-  "status": "on_time",
-  "trigger": "cf-scheduler"
- },
  "shadow-daily:2026-11-11": {
   "done_at": "2026-11-11T16:23:16-05:00",
   "late_min": 0.4,
@@ -109,6 +91,12 @@
  },
  "shadow-daily:2026-12-04": {
   "done_at": "2026-12-04T16:32:13-05:00",
+  "late_min": 0.4,
+  "status": "on_time",
+  "trigger": "cf-scheduler"
+ },
+ "shadow-daily:2026-12-07": {
+  "done_at": "2026-12-07T16:32:12-05:00",
   "late_min": 0.4,
   "status": "on_time",
   "trigger": "cf-scheduler"
