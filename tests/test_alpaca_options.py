@@ -133,6 +133,16 @@ def test_trade_time_and_et_conversion():
     assert ao.utc_to_et_naive(None) is None and ao.utc_to_et_naive("junk") is None
 
 
+def test_stock_daily_bars():
+    _keys()
+    seen = []
+    pages = [{"bars": [{"t": "2026-12-08T05:00:00Z", "o": 1, "h": 2, "l": 0.5, "c": 1.5, "v": 10}], "next_page_token": "p2"},
+             {"bars": [{"t": "2026-12-09T05:00:00Z", "o": 1.5, "h": 2.5, "l": 1, "c": 2, "v": 11}], "next_page_token": None}]
+    out = ao.stock_daily_bars("SPY", dt.date(2026, 12, 1), dt.date(2026, 12, 9), opener=_opener(pages, seen))
+    assert [b["date"] for b in out] == [dt.date(2026, 12, 8), dt.date(2026, 12, 9)] and out[1]["close"] == 2.0
+    assert "feed=sip" in seen[0].full_url and "adjustment=raw" in seen[0].full_url and "page_token=p2" in seen[1].full_url
+
+
 def test_occ_roundtrip():
     s = ao.occ_symbol("SPY", dt.date(2026, 12, 18), "C", 700)
     assert s == "SPY261218C00700000" and ao.parse_occ(s)[3] == 700.0

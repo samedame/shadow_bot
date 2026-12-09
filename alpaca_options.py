@@ -197,6 +197,51 @@ def stock_last(symbol, opener=None):
     raise AlpacaError(f"Alpaca stock snapshot for {symbol} had no price")
 
 
+def stock_snapshots(symbols, opener=None):
+    """{SYMBOL: raw snapshot} for several stocks/ETFs in one call (IEX on the free plan)."""
+    feed = (os.environ.get("ALPACA_STOCK_FEED") or "iex").strip().lower()
+    syms = [x.strip().upper() for x in symbols if x and x.strip()]
+    out = {}
+    for i in range(0, len(syms), 100):
+        js = _get("/v2/stocks/snapshots", dict(symbols=",".join(syms[i:i + 100]), feed=feed), opener=opener)
+        for k, v in (js or {}).items():
+            if isinstance(v, dict):
+                out[k.upper()] = v
+    return out
+
+
+def stock_bars(symbol, timeframe, start_utc, end_utc=None, opener=None):
+    """Consolidated (SIP) bars, unadjusted: [{t (UTC string), open, high, low, close, volume, vwap}]. timeframe: '1Min',
+    '5Min', '15Min', '1Hour', '1Day', '1Week', '1Month'. The free plan serves SIP data only when it is more than
+    15 minutes old, so the end is capped at now - 16 minutes."""
+    cap = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=16)
+    end_utc = min(end_utc or cap, cap)
+    out, token = [], None
+    for _ in range(50):
+        params = dict(timeframe=timeframe, start=start_utc.strftime("%Y-%m-%dT%H:%M:%SZ"), end=end_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                      feed="sip", adjustment="raw", limit=10000, page_token=token)
+        js = _get(f"/v2/stocks/{urllib.parse.quote(symbol)}/bars", params, opener=opener)
+        for b in js.get("bars") or []:
+            out.append(dict(t=str(b["t"]), open=_f(b.get("o")), high=_f(b.get("h")), low=_f(b.get("l")), close=_f(b.get("c")),
+                            volume=_f(b.get("v")), vwap=_f(b.get("vw"))))
+        token = js.get("next_page_token")
+        if not token:
+            break
+    return out
+
+
+def stock_daily_bars(symbol, start, end, opener=None):
+    """Consolidated (SIP) daily bars [{date, open, high, low, close, volume}] for start..end inclusive, unadjusted."""
+    s = start if isinstance(start, dt.date) else dt.date.fromisoformat(str(start)[:10])
+    s_utc = dt.datetime.combine(s, dt.time(0), dt.timezone.utc)
+    e_utc = None
+    if end is not None:
+        e = end if isinstance(end, dt.date) else dt.date.fromisoformat(str(end)[:10])
+        e_utc = dt.datetime.combine(e + dt.timedelta(days=1), dt.time(0), dt.timezone.utc)
+    return [dict(date=dt.date.fromisoformat(b["t"][:10]), open=b["open"], high=b["high"], low=b["low"], close=b["close"],
+                 volume=b["volume"]) for b in stock_bars(symbol, "1Day", s_utc, e_utc, opener=opener)]
+
+
 def daily_bar_close(occ, day, opener=None):
     """Closing trade price of one contract on a past session from Alpaca's historical option bars, or None.
     Tries the default (OPRA, allowed on the free plan once older than 15 minutes) and then the indicative feed.
