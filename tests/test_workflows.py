@@ -58,7 +58,8 @@ class ShadowWorkflow(unittest.TestCase):
 
     def test_only_the_shadow_webhook_secret_is_used(self):
         used = set(re.findall(r"secrets\.([A-Za-z0-9_]+)", code_lines(SHADOW)))
-        self.assertEqual(used, {"SHADOW_DISCORD_WEBHOOK_URL"})
+        # the two Alpaca keys are read-only market-data credentials (2026-12-09); nothing else may be added
+        self.assertEqual(used, {"SHADOW_DISCORD_WEBHOOK_URL", "ALPACA_API_KEY_ID", "ALPACA_API_SECRET_KEY"})
         self.assertNotRegex(code_lines(SHADOW), r"\bDISCORD_WEBHOOK_URL\b(?<!SHADOW_DISCORD_WEBHOOK_URL)")
         self.assertNotIn("GH_PAT", SHADOW)
         self.assertNotIn("GITHUB_TOKEN", code_lines(SHADOW), "the default token is used implicitly by checkout")
