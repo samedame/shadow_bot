@@ -1,13 +1,4 @@
 date,symbol,close,src
-2025-10-07,GLD,366.26,nasdaq
-2025-10-07,SPY,669.12,nasdaq
-2025-10-07,TLT,89.18,nasdaq
-2025-10-08,GLD,372.3,nasdaq
-2025-10-08,SPY,673.11,nasdaq
-2025-10-08,TLT,89.25,nasdaq
-2025-10-09,GLD,365.43,nasdaq
-2025-10-09,SPY,671.16,nasdaq
-2025-10-09,TLT,89.18,nasdaq
 2025-10-10,GLD,369.12,nasdaq
 2025-10-10,SPY,653.02,nasdaq
 2025-10-10,TLT,90.62,nasdaq
@@ -890,3 +881,6 @@ date,symbol,close,src
 2026-12-10,GLD,338.14,nasdaq
 2026-12-10,SPY,703.5,nasdaq
 2026-12-10,TLT,81.55,nasdaq
+2026-12-11,GLD,340.79,nasdaq
+2026-12-11,SPY,705.29,nasdaq
+2026-12-11,TLT,81.78,nasdaq
