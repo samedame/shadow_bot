@@ -204,7 +204,7 @@
      "flags": {
       "stale": false
      },
-     "exit_attempts": 2,
+     "exit_attempts": 3,
      "pair_id": "C6-GLD-2026-11-16",
      "model_credit_base": 144.82010206757377,
      "real_over_model": 0.5559,
@@ -323,14 +323,6 @@
    "model": {
     "open": [
      {
-      "id": "C6M-TLT-2026-11-30",
-      "tk": "TLT",
-      "entry_date": "2026-11-30",
-      "pair_id": "C6-TLT-2026-11-30",
-      "prov_iv": null,
-      "status": "open"
-     },
-     {
       "id": "C6M-GLD-2026-12-07",
       "tk": "GLD",
       "entry_date": "2026-12-07",
@@ -344,7 +336,7 @@
       "entry_date": "2026-12-14",
       "pair_id": "C6-GLD-2026-12-14",
       "prov_iv": null,
-      "status": "pending"
+      "status": "open"
      },
      {
       "id": "C6M-TLT-2026-12-14",
@@ -352,12 +344,12 @@
       "entry_date": "2026-12-14",
       "pair_id": "C6-TLT-2026-12-14",
       "prov_iv": null,
-      "status": "pending"
+      "status": "open"
      }
     ],
-    "closed_n": 14,
-    "cum_pnl_base": -328.787881,
-    "cum_pnl_nat": -592.704599,
+    "closed_n": 15,
+    "cum_pnl_base": -307.682912,
+    "cum_pnl_nat": -577.152231,
     "recent_pnl_base": [
      14.204817,
      68.310631,
@@ -372,7 +364,8 @@
      78.561352,
      77.571598,
      18.961505,
-     17.009768
+     17.009768,
+     21.104969
     ],
     "sleeves": {
      "GLD": {
@@ -380,8 +373,8 @@
       "cum_pnl_base": -455.752726
      },
      "TLT": {
-      "closed_n": 7,
-      "cum_pnl_base": 126.964845
+      "closed_n": 8,
+      "cum_pnl_base": 148.069814
      }
     }
    },
@@ -623,9 +616,13 @@
      "model_id": "C6M-GLD-2026-12-14",
      "real_credit_base": null,
      "model_credit_base_prov": null,
-     "model_credit_base": null,
+     "model_credit_base": 148.3342401452565,
      "real_exit_mark": null,
-     "model_exit_mark": null
+     "model_exit_mark": null,
+     "model_credit_mid": 162.93406493138463,
+     "model_Ks": 318.0,
+     "model_Kl": 311.0,
+     "model_expiry": "2027-01-13"
     },
     {
      "pair_id": "C6-TLT-2026-12-14",
@@ -635,9 +632,13 @@
      "model_id": "C6M-TLT-2026-12-14",
      "real_credit_base": null,
      "model_credit_base_prov": null,
-     "model_credit_base": null,
+     "model_credit_base": 35.41016548202276,
      "real_exit_mark": null,
-     "model_exit_mark": null
+     "model_exit_mark": null,
+     "model_credit_mid": 38.41016548202276,
+     "model_Ks": 81.0,
+     "model_Kl": 79.0,
+     "model_expiry": "2027-01-13"
     }
    ]
   },
@@ -701,8 +702,8 @@
  },
  "last_run": {
   "trigger": "cf-scheduler",
-  "at_et": "2026-12-14T16:29:12-05:00",
-  "session": "2026-12-14",
+  "at_et": "2026-12-15T16:29:16-05:00",
+  "session": "2026-12-15",
   "phase": "close",
   "guard": "on_time",
   "late_min": 0.4,
@@ -759,7 +760,9 @@
   "weekly:2026-W50": "2026-12-11T16:29:22-05:00",
   "exit:C6M-TLT-2026-11-23:profit": "2026-12-14T16:29:12-05:00",
   "exit:C6M-TLT-2026-12-07:profit": "2026-12-14T16:29:12-05:00",
-  "notice:data:2026-12-14": "2026-12-14T16:29:12-05:00"
+  "notice:data:2026-12-14": "2026-12-14T16:29:12-05:00",
+  "exit:C6M-TLT-2026-11-30:profit": "2026-12-15T16:29:16-05:00",
+  "notice:data:2026-12-15": "2026-12-15T16:29:16-05:00"
  },
  "skips": {
   "2026-W42": {
@@ -825,7 +828,8 @@
   },
   "2026-W51": {
    "C9": {
-    "feed_down": 1
+    "feed_down": 1,
+    "gate_closed": 1
    },
    "C6": {
     "GLD:feed_down": 1,
@@ -837,7 +841,7 @@
   "C9": {
    "run_late": 1,
    "missed_run": 6,
-   "gate_closed": 20,
+   "gate_closed": 21,
    "no_gate_data": 2,
    "early_close": 1,
    "feed_down": 4
@@ -894,7 +898,8 @@
   "2026-12-11|C9|feed_down": true,
   "2026-12-14|C9|feed_down": true,
   "2026-12-14|C6|GLD:feed_down": true,
-  "2026-12-14|C6|TLT:feed_down": true
+  "2026-12-14|C6|TLT:feed_down": true,
+  "2026-12-15|C9|gate_closed": true
  },
  "runs": {
   "2026-W42": 4,
@@ -906,12 +911,12 @@
   "2026-W48": 4,
   "2026-W49": 5,
   "2026-W50": 5,
-  "2026-W51": 1
+  "2026-W51": 2
  },
  "last_session": {
-  "C9": "2026-12-14",
-  "C6": "2026-12-14",
-  "C3": "2026-12-14"
+  "C9": "2026-12-15",
+  "C6": "2026-12-15",
+  "C3": "2026-12-15"
  },
  "notes": {
   "prov_vs_pub": [
