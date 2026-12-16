@@ -3,7 +3,7 @@
   "shadow": true,
   "banner": "SHADOW - NOT A TRADE",
   "note": "Shadow-only export. Positions hold no money. Not for the live combined-drawdown monitor.",
-  "generated_at": "2026-12-15T21:32:13+00:00",
+  "generated_at": "2026-12-16T21:32:19+00:00",
   "strategies": {
     "C9": {
       "strategy_id": "C9",
@@ -146,21 +146,7 @@
       "name": "NONEQ_VRP",
       "status": "active",
       "primed": false,
-      "open_positions": [
-        {
-          "id": "C6-GLD-2026-11-16",
-          "sleeve": "GLD",
-          "version": "real",
-          "entry_date": "2026-11-16",
-          "expiry": "2026-12-18",
-          "legs": [
-            "SELL 1 335P 2026-12-18",
-            "BUY 1 330P 2026-12-18"
-          ],
-          "max_loss": 419.6,
-          "shadow": true
-        }
-      ],
+      "open_positions": [],
       "closed_history": [
         {
           "id": "C6-TLT-2026-10-19",
@@ -239,6 +225,18 @@
           "sleeve": "TLT",
           "entry_date": "2026-11-02",
           "exit_date": "2026-11-27",
+          "exit_reason": "unpriced",
+          "net_pnl_base": null,
+          "net_pnl_natural": null,
+          "net_pnl_mid": null,
+          "fill_vs_mid": null,
+          "shadow": true
+        },
+        {
+          "id": "C6-GLD-2026-11-16",
+          "sleeve": "GLD",
+          "entry_date": "2026-11-16",
+          "exit_date": "2026-12-16",
           "exit_reason": "unpriced",
           "net_pnl_base": null,
           "net_pnl_natural": null,
