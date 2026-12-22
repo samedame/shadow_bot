@@ -1,5 +1,4 @@
 date,symbol,value,status
-2025-10-17,VIX,20.78,pub
 2025-10-20,VIX,18.23,pub
 2025-10-21,VIX,17.87,pub
 2025-10-22,VIX,18.6,pub
@@ -196,10 +195,7 @@ date,symbol,value,status
 2026-07-21,VIX,17.05,pub
 2026-07-22,VIX,16.64,pub
 2026-07-23,VIX,18.7,pub
-2026-07-24,GVZ,24.33,pub
 2026-07-24,VIX,18.58,pub
-2026-07-24,VIX3M,20.51,pub
-2026-07-24,VXTLT,10.96,pub
 2026-07-27,GVZ,24.13,pub
 2026-07-27,VIX,18.67,pub
 2026-07-27,VIX3M,20.2,pub
