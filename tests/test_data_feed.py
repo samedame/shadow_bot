@@ -267,7 +267,8 @@ class IndexQuotes(unittest.TestCase):
         self.assertEqual(q["value"], 16.42)
         self.assertEqual(q["last_trade_et"], "2026-10-13T16:15:00-04:00")
         self.assertEqual(q["file_ts_utc"], "2026-10-13 20:25:00")
-        self.assertEqual(http.calls[0][0], cfg.CBOE_QUOTE_URL.format(name="VIX"))
+        self.assertEqual(http.calls[-1][0], cfg.CBOE_QUOTE_URL.format(name="VIX"))   # after Yahoo (first) found nothing
+        self.assertEqual(q["source"], "cboe")
 
     def test_central_time_offsets_are_converted_to_eastern(self):
         """GVZ and VXTLT quotes carry an offset ('...T15:15:00.402000-05:00' is 16:15 in New York)."""

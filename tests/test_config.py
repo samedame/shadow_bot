@@ -152,12 +152,29 @@ class SourceHygiene(unittest.TestCase):
     def test_no_order_placing_code(self):
         import glob
         import os
-        banned = ("robin_stocks", "alpaca", "ib_insync", "place_order", "submit_order", "orders.post", "schwab", "tradier")
+        banned = ("robin_stocks", "alpaca", "ib_insync", "place_order", "submit_order", "orders.post", "schwab", "tradier",
+                  "/v2/orders", "paper-api.", "api.alpaca.markets")
+        # Alpaca is allowed only as a market-data source (2026-12-09): its read-only client and the feed that calls it may
+        # name it, but no file may contain order words or Alpaca's trading hosts.
+        data_only = {"alpaca_options.py": ("alpaca",), "data_feed.py": ("alpaca",)}
         for path in glob.glob(os.path.join(h.ROOT, "*.py")):
+            name = os.path.basename(path)
             with open(path, encoding="utf-8") as f:
                 text = f.read().lower()
             for word in banned:
-                self.assertNotIn(word, text, f"{os.path.basename(path)} mentions {word}")
+                if word in data_only.get(name, ()):
+                    continue
+                self.assertNotIn(word, text, f"{name} mentions {word}")
+
+    def test_alpaca_client_only_reads_market_data(self):
+        import os
+        import re
+        with open(os.path.join(h.ROOT, "alpaca_options.py"), encoding="utf-8") as f:
+            text = f.read()
+        hosts = set(re.findall(r"https://([a-z0-9.-]+)", text))
+        self.assertEqual(hosts, {"data.alpaca.markets"})
+        self.assertNotIn("Request(url, data=", text)
+        self.assertNotRegex(text, r"method\s*=\s*[\"'](POST|PUT|PATCH|DELETE)")
 
 
 if __name__ == "__main__":

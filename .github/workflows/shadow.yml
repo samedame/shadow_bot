@@ -45,6 +45,9 @@ jobs:
     timeout-minutes: 25
     env:
       SHADOW_DISCORD_WEBHOOK_URL: ${{ secrets.SHADOW_DISCORD_WEBHOOK_URL }}
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      ALPACA_OPTIONS_FEED: ${{ vars.ALPACA_OPTIONS_FEED }}
       SCHEDULED_FOR_ET: ${{ inputs.scheduled_for_et }}
       RUN_TRIGGER: ${{ inputs.trigger || github.event_name }}
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}

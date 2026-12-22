@@ -107,7 +107,7 @@ def needed(ctx: Ctx, table: dict) -> list:
 
 # ---------------------------------------------------------------------------------------------- 1. data
 FEED_KEYS = ("spot_src", "und_last", "und_close", "und_last_trade_et", "file_ts_utc", "file_age_min", "newest_atm_trade_et",
-             "n_raw", "n_clean", "n_two_sided", "n_zero_bid", "n_no_delta", "n_crossed_raw")
+             "n_raw", "n_clean", "n_two_sided", "n_zero_bid", "n_no_delta", "n_crossed_raw", "source", "close_src")
 
 
 def usable_until(ctx: Ctx) -> dt.datetime:
