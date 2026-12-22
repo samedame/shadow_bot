@@ -3,7 +3,7 @@
   "shadow": true,
   "banner": "SHADOW - NOT A TRADE",
   "note": "Shadow-only export. Positions hold no money. Not for the live combined-drawdown monitor.",
-  "generated_at": "2026-12-18T21:39:05+00:00",
+  "generated_at": "2026-12-22T02:55:17+00:00",
   "strategies": {
     "C9": {
       "strategy_id": "C9",
