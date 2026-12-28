@@ -190,7 +190,9 @@
     "C6M-GLD-2026-12-14",
     "C6M-TLT-2026-12-14",
     "C6M-GLD-2026-12-21",
-    "C6M-TLT-2026-12-21"
+    "C6M-TLT-2026-12-21",
+    "C6M-GLD-2026-12-28",
+    "C6M-TLT-2026-12-28"
    ],
    "quality": [
     {
@@ -295,6 +297,22 @@
       "tk": "TLT",
       "entry_date": "2026-12-21",
       "pair_id": "C6-TLT-2026-12-21",
+      "prov_iv": null,
+      "status": "pending"
+     },
+     {
+      "id": "C6M-GLD-2026-12-28",
+      "tk": "GLD",
+      "entry_date": "2026-12-28",
+      "pair_id": "C6-GLD-2026-12-28",
+      "prov_iv": null,
+      "status": "pending"
+     },
+     {
+      "id": "C6M-TLT-2026-12-28",
+      "tk": "TLT",
+      "entry_date": "2026-12-28",
+      "pair_id": "C6-TLT-2026-12-28",
       "prov_iv": null,
       "status": "pending"
      }
@@ -615,6 +633,30 @@
      "model_credit_base": null,
      "real_exit_mark": null,
      "model_exit_mark": null
+    },
+    {
+     "pair_id": "C6-GLD-2026-12-28",
+     "tk": "GLD",
+     "entry_date": "2026-12-28",
+     "real_id": null,
+     "model_id": "C6M-GLD-2026-12-28",
+     "real_credit_base": null,
+     "model_credit_base_prov": null,
+     "model_credit_base": null,
+     "real_exit_mark": null,
+     "model_exit_mark": null
+    },
+    {
+     "pair_id": "C6-TLT-2026-12-28",
+     "tk": "TLT",
+     "entry_date": "2026-12-28",
+     "real_id": null,
+     "model_id": "C6M-TLT-2026-12-28",
+     "real_credit_base": null,
+     "model_credit_base_prov": null,
+     "model_credit_base": null,
+     "real_exit_mark": null,
+     "model_exit_mark": null
     }
    ]
   },
@@ -678,11 +720,11 @@
  },
  "last_run": {
   "trigger": "cf-scheduler",
-  "at_et": "2026-12-24T16:29:15-05:00",
-  "session": "2026-12-24",
+  "at_et": "2026-12-28T16:29:32-05:00",
+  "session": "2026-12-28",
   "phase": "close",
   "guard": "on_time",
-  "late_min": 0.4,
+  "late_min": 0.7,
   "data_ok": false,
   "strategies": [
    "C3",
@@ -692,7 +734,6 @@
  },
  "outbox": [],
  "sent": {
-  "notice:data:2026-11-11": "2026-11-11T16:20:25-05:00",
   "exit:C6-GLD-2026-10-19:dte": "2026-11-16T16:20:24-05:00",
   "exit:C6M-GLD-2026-10-19:dte": "2026-11-16T16:20:24-05:00",
   "exit:C6M-GLD-2026-10-26:profit": "2026-11-16T16:20:24-05:00",
@@ -740,7 +781,8 @@
   "notice:data:2026-12-22": "2026-12-22T16:29:20-05:00",
   "notice:data:2026-12-23": "2026-12-23T16:29:19-05:00",
   "notice:data:2026-12-24": "2026-12-24T16:29:15-05:00",
-  "weekly:2026-W52": "2026-12-24T16:29:15-05:00"
+  "weekly:2026-W52": "2026-12-24T16:29:15-05:00",
+  "notice:data:2026-12-28": "2026-12-28T16:29:32-05:00"
  },
  "skips": {
   "2026-W42": {
@@ -826,6 +868,15 @@
     "GLD:run_late": 1,
     "TLT:run_late": 1
    }
+  },
+  "2026-W53": {
+   "C9": {
+    "no_gate_data": 1
+   },
+   "C6": {
+    "GLD:feed_down": 1,
+    "TLT:feed_down": 1
+   }
   }
  },
  "total_skips": {
@@ -833,15 +884,15 @@
    "run_late": 3,
    "missed_run": 6,
    "gate_closed": 21,
-   "no_gate_data": 5,
+   "no_gate_data": 6,
    "early_close": 2,
    "feed_down": 5
   },
   "C6": {
    "GLD:missed_run": 1,
    "TLT:missed_run": 1,
-   "GLD:feed_down": 4,
-   "TLT:feed_down": 4,
+   "GLD:feed_down": 5,
+   "TLT:feed_down": 5,
    "GLD:run_late": 1,
    "TLT:run_late": 1
   },
@@ -901,7 +952,10 @@
   "2026-12-21|C6|TLT:run_late": true,
   "2026-12-22|C9|no_gate_data": true,
   "2026-12-23|C9|no_gate_data": true,
-  "2026-12-24|C9|early_close": true
+  "2026-12-24|C9|early_close": true,
+  "2026-12-28|C9|no_gate_data": true,
+  "2026-12-28|C6|GLD:feed_down": true,
+  "2026-12-28|C6|TLT:feed_down": true
  },
  "runs": {
   "2026-W42": 4,
@@ -914,12 +968,13 @@
   "2026-W49": 5,
   "2026-W50": 5,
   "2026-W51": 5,
-  "2026-W52": 4
+  "2026-W52": 4,
+  "2026-W53": 1
  },
  "last_session": {
-  "C9": "2026-12-24",
-  "C6": "2026-12-24",
-  "C3": "2026-12-24"
+  "C9": "2026-12-28",
+  "C6": "2026-12-28",
+  "C3": "2026-12-28"
  },
  "notes": {
   "prov_vs_pub": [
