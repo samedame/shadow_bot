@@ -720,11 +720,11 @@
  },
  "last_run": {
   "trigger": "cf-scheduler",
-  "at_et": "2026-12-28T16:29:32-05:00",
-  "session": "2026-12-28",
+  "at_et": "2026-12-29T16:29:17-05:00",
+  "session": "2026-12-29",
   "phase": "close",
   "guard": "on_time",
-  "late_min": 0.7,
+  "late_min": 0.4,
   "data_ok": false,
   "strategies": [
    "C3",
@@ -782,7 +782,8 @@
   "notice:data:2026-12-23": "2026-12-23T16:29:19-05:00",
   "notice:data:2026-12-24": "2026-12-24T16:29:15-05:00",
   "weekly:2026-W52": "2026-12-24T16:29:15-05:00",
-  "notice:data:2026-12-28": "2026-12-28T16:29:32-05:00"
+  "notice:data:2026-12-28": "2026-12-28T16:29:32-05:00",
+  "notice:data:2026-12-29": "2026-12-29T16:29:17-05:00"
  },
  "skips": {
   "2026-W42": {
@@ -871,7 +872,7 @@
   },
   "2026-W53": {
    "C9": {
-    "no_gate_data": 1
+    "no_gate_data": 2
    },
    "C6": {
     "GLD:feed_down": 1,
@@ -884,7 +885,7 @@
    "run_late": 3,
    "missed_run": 6,
    "gate_closed": 21,
-   "no_gate_data": 6,
+   "no_gate_data": 7,
    "early_close": 2,
    "feed_down": 5
   },
@@ -955,7 +956,8 @@
   "2026-12-24|C9|early_close": true,
   "2026-12-28|C9|no_gate_data": true,
   "2026-12-28|C6|GLD:feed_down": true,
-  "2026-12-28|C6|TLT:feed_down": true
+  "2026-12-28|C6|TLT:feed_down": true,
+  "2026-12-29|C9|no_gate_data": true
  },
  "runs": {
   "2026-W42": 4,
@@ -969,12 +971,12 @@
   "2026-W50": 5,
   "2026-W51": 5,
   "2026-W52": 4,
-  "2026-W53": 1
+  "2026-W53": 2
  },
  "last_session": {
-  "C9": "2026-12-28",
-  "C6": "2026-12-28",
-  "C3": "2026-12-28"
+  "C9": "2026-12-29",
+  "C6": "2026-12-29",
+  "C3": "2026-12-29"
  },
  "notes": {
   "prov_vs_pub": [
