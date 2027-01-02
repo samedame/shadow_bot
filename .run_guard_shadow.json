@@ -1,10 +1,4 @@
 {
- "shadow-daily:2026-12-01": {
-  "done_at": "2026-12-01T16:32:19-05:00",
-  "late_min": 0.4,
-  "status": "on_time",
-  "trigger": "cf-scheduler"
- },
  "shadow-daily:2026-12-02": {
   "done_at": "2026-12-02T16:32:27-05:00",
   "late_min": 0.5,
@@ -136,5 +130,11 @@
   "late_min": 0.4,
   "status": "on_time",
   "trigger": "cf-scheduler"
+ },
+ "shadow-daily:2027-01-01": {
+  "done_at": "2027-01-01T21:02:37-05:00",
+  "late_min": 282.6,
+  "status": "too_late",
+  "trigger": "schedule"
  }
 }
